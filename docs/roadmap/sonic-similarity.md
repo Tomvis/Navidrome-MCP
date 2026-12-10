@@ -1,6 +1,6 @@
 # Sonic-Similarity Tools
 
-**Status (2026-10-17):** Release 2, with text-to-music search included (the hybrid route). See [README.md](README.md#sonic-similarity-tools).
+**Status (2026-12-09):** Not built. Text-to-music search is included (the hybrid route: Navidrome's sonic endpoints plus AudioMuse-AI's REST API for text search). The tool names are open, since the existing similarity tools say "tracks" (`get_similar_tracks`) and the library tools say "songs" (`search_songs`).
 
 ## Verdict
 

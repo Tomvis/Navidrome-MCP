@@ -1,6 +1,6 @@
 # Remote Player Agent
 
-**Status (2026-10-17):** Later. No Docker for now, so the Docker image sections below are deferred. The target setup is a PC driving a Bluetooth or wired speaker. See [README.md](README.md#remote-player-agent).
+**Status (2026-12-09):** Not built. No Docker for now, so the Docker image sections below are deferred. The target setup is a PC driving a Bluetooth or wired speaker. Discovery and the rest of the design wait on real use cases. The Web UI Auth + Roles roadmap is closed. The web remote shipped with the access modes `none`, `password` and `jukebox` and two roles, admin and guest. The machine grant this file depends on was not built, so this item builds it. The Audio-Device Selector shipped.
 
 ## Verdict
 
@@ -516,8 +516,8 @@ Rejected ideas:
 ## Dependencies
 
 On other roadmap items:
-- **Web UI Auth + Roles:** the machine grant kind, presented as `Authorization: Bearer <token>`, with the reserved `machine` role. This item extends that role with `agent.control` and `agent.read`. It does not need `player.lease`, since remote MCP servers never lease an agent. It needs a way to create a machine grant on the agent machine that shows the token once, and permissions on the browser routes, since every agent is LAN-exposed.
-- **Audio-Device Selector:** device listing, device selection and the `current-ao` output state as playback engine operations, not only as MCP tools, so the agent API can expose them per player.
+- **Web UI Auth + Roles (closed, shipped without the machine grant):** this item builds the machine grant kind, presented as `Authorization: Bearer <token>`, with a `machine` role that holds `health.read`, `agent.control` and `agent.read`. It does not need `player.lease`, since remote MCP servers never lease an agent. It needs a way to create a machine grant on the agent machine that shows the token once. A cookie never authenticates a machine grant. Every agent is LAN-exposed, so its browser routes need an access mode other than `none`.
+- **Audio-Device Selector (shipped):** device listing, device selection and the `current-ao` output state as playback engine operations, not only as MCP tools, so the agent API can expose them per player.
 - **Music Assistant Bridge:** no requirement. It may implement the player target interface as its own target kind.
 
 On external services:

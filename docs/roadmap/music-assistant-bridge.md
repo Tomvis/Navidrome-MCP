@@ -1,6 +1,6 @@
 # Music Assistant Bridge
 
-**Status (2026-10-17):** Later, undecided. See [README.md](README.md#music-assistant-bridge) for the related party chat idea.
+**Status (2026-12-09):** Not built, undecided.
 
 ## Verdict
 
